@@ -225,15 +225,16 @@
       </a>
 
       <div class="papers">
-        <button class="paper" type="button" data-src="DC1.jpg" data-title="Hagen Hall"><img loading="lazy" src="dragons-create/DC1.jpg" alt="notes here"><span class="label">Hagen Hall</span></button>
-        <button class="paper" type="button" data-src="DC2.jpg" data-title="Lommen Hall"><img loading="lazy" src="dragons-create/DC2.jpg" alt="notes here"><span class="label">Dragon Cafe</span></button>
-        <button class="paper" type="button" data-src="DC3.jpg" data-title="CMU 1"><img loading="lazy" src="dragons-create/DC3.jpg" alt="notes here"><span class="label">Center for Business, lounge</span></button>
-        <button class="paper" type="button" data-src="DC4.jpg" data-title="CMU 2"><img loading="lazy" src="dragons-create/DC4.jpg" alt="notes here"><span class="label">Hagen Hall, entrance</span></button>
-        <button class="paper" type="button" data-src="DC5.jpg" data-title="Center for the Arts"><img loading="lazy" src="dragons-create/DC5.jpg" alt="notes here"><span class="label">Weld Hall</span></button>
-        <button class="paper" type="button" data-src="DC6.jpg" data-title="Dragon Cafe"><img loading="lazy" src="dragons-create/DC6.heic" alt="notes here"><span class="label">Lommen Hall, first floor lounge</span></button>
-        <button class="paper" type="button" data-src="DC7.jpg" data-title="Center for Business"><img loading="lazy" src="dragons-create/DC7.jpg" alt="notes here"><span class="label">label here</span></button>
-        <button class="paper" type="button" data-src="DC8.jpg" data-title="Weld Hall"><img loading="lazy" src="dragons-create/DC8.jpg" alt="notes here"><span class="label">Sun Garden Lounge (CMU)</span></button>
-        <button class="paper" type="button" data-src="DC9.jpg" data-title="Library Porch"><img loading="lazy" src="dragons-create/DC9.jpg" alt=" note here "><span class="label">Tables by Starbucks (CMU)</span></button>
+        <!-- TO CHANGE A PAPER: edit the picture name and the label. The viewer uses both automatically. -->
+        <button class="paper" type="button"><img loading="lazy" src="dragons-create/DC1.jpg" alt="notes here"><span class="label">Hagen Hall</span></button>
+        <button class="paper" type="button"><img loading="lazy" src="dragons-create/DC2.jpg" alt="notes here"><span class="label">Dragon Cafe</span></button>
+        <button class="paper" type="button"><img loading="lazy" src="dragons-create/DC3.jpg" alt="notes here"><span class="label">Center for Business, lounge</span></button>
+        <button class="paper" type="button"><img loading="lazy" src="dragons-create/DC4.jpg" alt="notes here"><span class="label">Hagen Hall, entrance</span></button>
+        <button class="paper" type="button"><img loading="lazy" src="dragons-create/DC5.jpg" alt="notes here"><span class="label">Weld Hall</span></button>
+        <button class="paper" type="button"><img loading="lazy" src="dragons-create/DC6.jpg" alt="notes here"><span class="label">Lommen Hall, first floor lounge</span></button>
+        <button class="paper" type="button"><img loading="lazy" src="dragons-create/DC7.jpg" alt="notes here"><span class="label">label here</span></button>
+        <button class="paper" type="button"><img loading="lazy" src="dragons-create/DC8.jpg" alt="notes here"><span class="label">Sun Garden Lounge (CMU)</span></button>
+        <button class="paper" type="button"><img loading="lazy" src="dragons-create/DC9.jpg" alt="notes here"><span class="label">Tables by Starbucks (CMU)</span></button>
         <div class="paper missing" aria-label="Nemzek Hall, the paper that went missing"><div class="q" aria-hidden="true">???</div><span class="label">Nemzek Hall, drawing went missing! </span></div>
       </div>
     </section>
@@ -252,7 +253,7 @@
 
   <script>
     (function () {
-      var papers = Array.prototype.slice.call(document.querySelectorAll('.paper[data-src]'));
+      var papers = Array.prototype.slice.call(document.querySelectorAll('.paper:not(.missing)'));
       var box = document.getElementById('lightbox'), img = document.getElementById('lb-img');
       var titleEl = document.getElementById('lb-title'), countEl = document.getElementById('lb-count');
       var closeBtn = document.getElementById('lb-close'), prevBtn = document.getElementById('lb-prev'), nextBtn = document.getElementById('lb-next');
@@ -261,11 +262,12 @@
       function show(i) {
         index = (i + papers.length) % papers.length;
         var p = papers[index];
-        img.src = p.dataset.src;
-        img.alt = p.querySelector('img').alt;
-        titleEl.textContent = p.dataset.title;
+        var thumb = p.querySelector('img');
+        img.src = thumb.getAttribute('src');
+        img.alt = thumb.alt;
+        titleEl.textContent = p.querySelector('.label').textContent.trim();
         countEl.textContent = (index + 1) + ' of ' + papers.length;
-        [index + 1, index - 1].forEach(function (n) { new Image().src = papers[(n + papers.length) % papers.length].dataset.src; });
+        [index + 1, index - 1].forEach(function (n) { new Image().src = papers[(n + papers.length) % papers.length].querySelector('img').getAttribute('src'); });
       }
       function open(i, trigger) { opener = trigger; show(i); box.hidden = false; document.body.style.overflow = 'hidden'; closeBtn.focus(); }
       function close() { box.hidden = true; document.body.style.overflow = ''; if (opener) opener.focus(); }
