@@ -76,6 +76,8 @@
     .corner-btn:hover { transform: rotate(0deg) scale(1.04); }
     .corner-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
     .hint { position: absolute; top: 30px; left: 28px; font-size: 13px; letter-spacing: 0.06em; color: #7a7068; }
+    .touch-note { display: none; }
+    @media (hover: none) { .touch-note { display: block; margin-top: 6px; font-size: 14px; color: #7a7068; } }
 
     .papers {
       display: grid;
@@ -93,14 +95,22 @@
       text-align: center;
       font: inherit;
       color: inherit;
-      cursor: pointer;
-      transform: translateY(var(--y, 0)) rotate(var(--r, 0deg));
+      cursor: grab;
+      user-select: none;
+      -webkit-touch-callout: none;
+      transform: translate(var(--dx, 0px), calc(var(--y, 0px) + var(--dy, 0px))) rotate(var(--r, 0deg));
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
     .paper:hover, .paper:focus-visible {
-      transform: translateY(var(--y, 0)) rotate(0deg) scale(1.05);
+      transform: translate(var(--dx, 0px), calc(var(--y, 0px) + var(--dy, 0px))) rotate(0deg) scale(1.05);
       box-shadow: 0 22px 34px -16px rgba(42, 36, 32, 0.6);
       z-index: 2;
+    }
+    .paper.dragging {
+      cursor: grabbing;
+      transition: none;
+      transform: translate(var(--dx, 0px), calc(var(--y, 0px) + var(--dy, 0px))) rotate(0deg) scale(1.07);
+      box-shadow: 0 30px 44px -18px rgba(42, 36, 32, 0.65);
     }
     .paper::before {
       content: "";
@@ -113,7 +123,7 @@
       background: var(--tape, rgba(226, 190, 110, 0.7));
       transform: rotate(-3deg);
     }
-    .paper img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #e2dcd3; }
+    .paper img { display: block; width: 100%; height: auto; object-fit: contain; background: #e2dcd3; -webkit-user-drag: none; user-select: none; }
     .label {
       display: block;
       margin-top: 12px;
@@ -135,12 +145,10 @@
 
     /* The paper that went missing */
     .missing {
-      cursor: default;
       border: 2px dashed #c9bfb2;
       background: transparent;
       box-shadow: none;
     }
-    .missing:hover { transform: translateY(var(--y, 0)) rotate(var(--r, 0deg)); box-shadow: none; }
     .missing .q {
       display: flex;
       align-items: center;
@@ -216,25 +224,25 @@
     </header>
 
     <h1>Dragons Create</h1>
-    <p class="lede">A socially engaged art project. For 24 hours ten sheets of paper and crayons went to spaces on campus that don&rsquo;t usually have art, inviting anyone who passed by to draw. Click a paper to see it up close.</p>
+    <p class="lede">A socially engaged art project. For 24 hours ten sheets of paper and crayons went to spaces on campus that don&rsquo;t usually have art, inviting anyone who passed by to draw. Drag the papers around the wall, or click one to see it up close.<span class="touch-note">On a phone, tap a paper to open it, or press and hold to move it.</span></p>
 
     <section class="wall" aria-label="Papers from around campus">
-      <span class="hint">Click a paper to look closer</span>
+      <span class="hint">Drag the papers around &middot; click one to look closer</span>
       <a class="corner-btn" href="dragons-create-collage.html">The final collage
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
 
       <div class="papers">
         <!-- TO CHANGE A PAPER: edit the picture name and the label. The viewer uses both automatically. -->
-        <button class="paper" type="button"><img loading="lazy" src="dragons-create/DC1.jpg" alt="notes here"><span class="label">Hagen Hall</span></button>
-        <button class="paper" type="button"><img loading="lazy" src="dragons-create/DC2.jpg" alt="notes here"><span class="label">Lommen Hall</span></button>
-        <button class="paper" type="button"><img loading="lazy" src="dragons-create/DC3.jpg" alt="notes here"><span class="label">CMU 1</span></button>
-        <button class="paper" type="button"><img loading="lazy" src="dragons-create/DC4.jpg" alt="notes here"><span class="label">CMU 2</span></button>
-        <button class="paper" type="button"><img loading="lazy" src="dragons-create/DC5.jpg" alt="notes here"><span class="label">Center for the Arts</span></button>
-        <button class="paper" type="button"><img loading="lazy" src="dragons-create/DC6.jpg" alt="notes here"><span class="label">Dragon Cafe</span></button>
-        <button class="paper" type="button"><img loading="lazy" src="dragons-create/DC7.jpg" alt="notes here"><span class="label">Center for Business</span></button>
-        <button class="paper" type="button"><img loading="lazy" src="dragons-create/DC8.jpg" alt="notes here"><span class="label">Weld Hall</span></button>
-        <button class="paper" type="button"><img loading="lazy" src="dragons-create/DC9.jpg" alt="notes here"><span class="label">Library Porch</span></button>
+        <button class="paper" type="button"><img loading="lazy" draggable="false" src="dragons-create/DC1.jpg" alt="notes here"><span class="label">Hagen Hall</span></button>
+        <button class="paper" type="button"><img loading="lazy" draggable="false" src="dragons-create/DC2.jpg" alt="notes here"><span class="label">Lommen Hall</span></button>
+        <button class="paper" type="button"><img loading="lazy" draggable="false" src="dragons-create/DC3.jpg" alt="notes here"><span class="label">CMU 1</span></button>
+        <button class="paper" type="button"><img loading="lazy" draggable="false" src="dragons-create/DC4.jpg" alt="notes here"><span class="label">CMU 2</span></button>
+        <button class="paper" type="button"><img loading="lazy" draggable="false" src="dragons-create/DC5.jpg" alt="notes here"><span class="label">Center for the Arts</span></button>
+        <button class="paper" type="button"><img loading="lazy" draggable="false" src="dragons-create/DC6.jpg" alt="notes here"><span class="label">Dragon Cafe</span></button>
+        <button class="paper" type="button"><img loading="lazy" draggable="false" src="dragons-create/DC7.jpg" alt="notes here"><span class="label">Center for Business</span></button>
+        <button class="paper" type="button"><img loading="lazy" draggable="false" src="dragons-create/DC8.jpg" alt="notes here"><span class="label">Weld Hall</span></button>
+        <button class="paper" type="button"><img loading="lazy" draggable="false" src="dragons-create/DC9.jpg" alt="notes here"><span class="label">Library Porch</span></button>
         <div class="paper missing" aria-label="Nemzek Hall, the paper that went missing"><div class="q" aria-hidden="true">???</div><span class="label">Nemzek Hall, drawing went missing! </span></div>
       </div>
     </section>
@@ -257,7 +265,7 @@
       var box = document.getElementById('lightbox'), img = document.getElementById('lb-img');
       var titleEl = document.getElementById('lb-title'), countEl = document.getElementById('lb-count');
       var closeBtn = document.getElementById('lb-close'), prevBtn = document.getElementById('lb-prev'), nextBtn = document.getElementById('lb-next');
-      var index = 0, opener = null, touchX = null;
+      var index = 0, opener = null, touchX = null, lastDragEnd = 0;
 
       function show(i) {
         index = (i + papers.length) % papers.length;
@@ -272,7 +280,61 @@
       function open(i, trigger) { opener = trigger; show(i); box.hidden = false; document.body.style.overflow = 'hidden'; closeBtn.focus(); }
       function close() { box.hidden = true; document.body.style.overflow = ''; if (opener) opener.focus(); }
 
-      papers.forEach(function (p, i) { p.addEventListener('click', function () { open(i, p); }); });
+      papers.forEach(function (p, i) {
+        p.addEventListener('click', function () {
+          if (performance.now() - lastDragEnd < 300) return;      // that click was the end of a drag
+          open(i, p);
+        });
+      });
+
+      // ---- drag the papers around the wall ----
+      var wall = document.querySelector('.wall'), HOLD_MS = 320, MOVE_PX = 6, zTop = 10, touchDragging = false;
+      document.addEventListener('touchmove', function (e) { if (touchDragging) e.preventDefault(); }, { passive: false });
+
+      Array.prototype.forEach.call(document.querySelectorAll('.papers .paper'), function (el) {
+        var id = null, sx = 0, sy = 0, ox = 0, oy = 0, started = false, isTouch = false, timer = null;
+        var baseLeft = 0, baseTop = 0, w = 0, h = 0, wr = null;
+
+        function begin() {
+          var r = el.getBoundingClientRect();
+          wr = wall.getBoundingClientRect();
+          baseLeft = r.left - ox; baseTop = r.top - oy; w = r.width; h = r.height;
+          started = true;
+          touchDragging = isTouch;
+          try { el.setPointerCapture(id); } catch (err) {}
+          el.classList.add('dragging');
+          el.style.zIndex = ++zTop;
+        }
+        function end() {
+          clearTimeout(timer);
+          if (started) { lastDragEnd = performance.now(); el.classList.remove('dragging'); }
+          started = false; touchDragging = false; id = null;
+        }
+
+        el.addEventListener('pointerdown', function (e) {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          id = e.pointerId; isTouch = e.pointerType === 'touch';
+          sx = e.clientX; sy = e.clientY;
+          ox = parseFloat(el.dataset.dx || 0); oy = parseFloat(el.dataset.dy || 0);
+          started = false;
+          if (isTouch) timer = setTimeout(begin, HOLD_MS);          // phones: press and hold to pick a paper up
+        });
+        el.addEventListener('pointermove', function (e) {
+          if (e.pointerId !== id) return;
+          var dx = e.clientX - sx, dy = e.clientY - sy;
+          if (!started) {
+            if (Math.hypot(dx, dy) < MOVE_PX) return;
+            if (isTouch) { clearTimeout(timer); return; }            // the finger is scrolling the page
+            begin();
+          }
+          var nx = Math.min(Math.max(ox + dx, wr.left - baseLeft), wr.right - baseLeft - w);
+          var ny = Math.min(Math.max(oy + dy, wr.top - baseTop), wr.bottom - baseTop - h);
+          el.style.setProperty('--dx', nx + 'px'); el.style.setProperty('--dy', ny + 'px');
+          el.dataset.dx = nx; el.dataset.dy = ny;
+        });
+        el.addEventListener('pointerup', end);
+        el.addEventListener('pointercancel', end);
+      });
       closeBtn.addEventListener('click', close);
       prevBtn.addEventListener('click', function () { show(index - 1); });
       nextBtn.addEventListener('click', function () { show(index + 1); });
