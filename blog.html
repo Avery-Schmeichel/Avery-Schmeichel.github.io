@@ -294,10 +294,10 @@
 
     <!--
       TO ADD A POST: copy one <div class="post"> block, paste it inside the
-      section for its category, and change the title, the id (post-19, post-20, ...),
+      section for its category, and change the title, the id (post-20, post-21, ...),
       and the text inside <div class="post-body">.
       Put each paragraph inside its own <p> ... </p> so the spacing shows up.
-      The number must be used twice: in aria-controls="post-19" and id="post-19".
+      The number must be used twice: in aria-controls="post-20" and id="post-20".
       DRAFTS: a post with class="post draft" is hidden from visitors. To publish it, change
       class="post draft" to class="post". To see your drafts, open blog.html?drafts
       TO ADD A NEW CATEGORY: copy a whole <section class="category"> block and
@@ -556,6 +556,23 @@
       <section class="category" id="studio-art" aria-labelledby="studio-art-heading">
         <h2 id="studio-art-heading"><svg class="cat-icon ic-studio" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16" cy="10" r="1.2"/><circle cx="14.5" cy="15.5" r="1.8"/></svg>Studio Art</h2>
         <div class="posts">
+
+      <div class="post">
+        <button class="post-title" type="button" aria-expanded="false" aria-controls="post-19">
+          Dragons Create: A Socially Engaged Art Project
+          <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <div class="post-body" id="post-19" hidden>
+
+          <p>For my ART 490 final project, I left ten sheets of paper, boxes of crayons, and a printed note in spaces around campus that don&rsquo;t usually have art. For 24 hours, anyone who walked by was invited to draw. Then I collaged the drawings that came back into one piece.</p>
+
+          <a class="file-link" href="dragons-create.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <span><span class="file-title">Explore the project</span><span class="file-note">Interactive wall of drawings &middot; Final collage</span></span>
+          </a>
+
+        </div>
+      </div>
 
       <div class="post">
         <button class="post-title" type="button" aria-expanded="false" aria-controls="post-4">
