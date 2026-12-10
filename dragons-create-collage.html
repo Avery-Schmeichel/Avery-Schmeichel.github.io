@@ -3,60 +3,259 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Final Collage | Dragons Create | Art by Avery</title>
+  <title>Dragons Create | Art by Avery</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="description" content="The final collage from Dragons Create, made from drawings by campus visitors. Zoom in to explore it.">
+  <meta name="description" content="An interactive wall of drawings from a socially engaged art project: paper and crayons left in ten spaces around campus for 24 hours.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Art by Avery">
-  <meta property="og:title" content="The Final Collage | Dragons Create | Art by Avery">
-  <meta property="og:description" content="The final collage from Dragons Create, made from drawings by campus visitors. Zoom in to explore it.">
-  <meta property="og:url" content="https://avery-schmeichel.github.io/dragons-create-collage.html">
-  <meta property="og:image" content="https://avery-schmeichel.github.io/dragons-create/final-collage.jpg">
+  <meta property="og:title" content="Dragons Create | Art by Avery">
+  <meta property="og:description" content="An interactive wall of drawings from a socially engaged art project: paper and crayons left in ten spaces around campus for 24 hours.">
+  <meta property="og:url" content="https://avery-schmeichel.github.io/dragons-create.html">
+  <meta property="og:image" content="https://avery-schmeichel.github.io/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { min-height: 100vh; background: #f5f2ed; font-family: 'Jost', sans-serif; font-weight: 300; color: #2a2420; padding: 40px 20px 60px; }
+
+    body {
+      min-height: 100vh;
+      background: #f5f2ed;
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      color: #2a2420;
+      padding: 40px 20px 60px;
+    }
     .wrap { max-width: 1060px; margin: 0 auto; }
     a:focus-visible, button:focus-visible { outline: 2px solid #2a2420; outline-offset: 3px; }
 
-    h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(34px, 6vw, 52px); letter-spacing: 0.08em; text-align: center; margin-bottom: 16px; }
-    .lede { max-width: 620px; margin: 0 auto 28px; text-align: center; font-size: 16px; line-height: 1.8; color: #5a504a; }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(34px, 6vw, 52px);
+      letter-spacing: 0.08em;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .lede {
+      max-width: 640px;
+      margin: 0 auto 36px;
+      text-align: center;
+      font-size: 16px;
+      line-height: 1.8;
+      color: #5a504a;
+    }
 
-    .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+    /* The wall */
+    .wall {
+      position: relative;
+      padding: 84px 28px 48px;
+      border-radius: 4px;
+      background-color: #ece6dc;
+      background-image: repeating-linear-gradient(90deg, transparent 0 78px, rgba(42, 36, 32, 0.035) 78px 80px);
+    }
     .corner-btn {
-      display: inline-flex; align-items: center; gap: 10px; padding: 13px 18px;
-      background: #f3c3cc; color: #2a2420; text-decoration: none;
-      font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
-      transform: rotate(-2deg); box-shadow: 0 8px 18px -10px rgba(42, 36, 32, 0.55); transition: transform 0.25s ease;
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 18px;
+      background: #f3c3cc;
+      color: #2a2420;
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transform: rotate(2.5deg);
+      box-shadow: 0 8px 18px -10px rgba(42, 36, 32, 0.55);
+      transition: transform 0.25s ease;
     }
     .corner-btn:hover { transform: rotate(0deg) scale(1.04); }
-    .corner-btn svg, .zoom-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-    .zoom-btn {
-      display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; cursor: pointer;
-      background: transparent; color: #2a2420; border: 1px solid #9a8f86; border-radius: 20px;
-      font: inherit; font-size: 13px; letter-spacing: 0.08em;
-    }
-    .zoom-btn:hover { background: #ece6dc; }
+    .corner-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .hint { position: absolute; top: 30px; left: 28px; font-size: 13px; letter-spacing: 0.06em; color: #7a7068; }
+    .touch-note { display: none; }
+    @media (hover: none) { .touch-note { display: block; margin-top: 6px; font-size: 14px; color: #7a7068; } }
 
-    .viewer {
-      overflow: auto;
-      max-height: 82vh;
-      border-radius: 3px;
-      background: #3a322c;
-      box-shadow: 0 18px 40px -22px rgba(42, 36, 32, 0.55);
-      cursor: zoom-in;
-      -webkit-overflow-scrolling: touch;
+    .papers {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+      gap: 40px 28px;
     }
-    .viewer img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
-    .viewer.zoomed { cursor: grab; }
-    .viewer.zoomed img { width: 230%; max-width: none; }
-    .viewer.dragging { cursor: grabbing; }
-    .tip { margin-top: 10px; text-align: center; font-size: 13px; color: #9a8f86; }
+    .paper {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 10px 10px 14px;
+      border: 1px solid #e2dcd3;
+      background: #fbf9f5;
+      box-shadow: 0 14px 26px -16px rgba(42, 36, 32, 0.55);
+      text-align: center;
+      font: inherit;
+      color: inherit;
+      cursor: grab;
+      user-select: none;
+      -webkit-touch-callout: none;
+      transform: translate(var(--dx, 0px), calc(var(--y, 0px) + var(--dy, 0px))) rotate(var(--r, 0deg));
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .paper:hover, .paper:focus-visible {
+      transform: translate(var(--dx, 0px), calc(var(--y, 0px) + var(--dy, 0px))) rotate(0deg) scale(1.05);
+      box-shadow: 0 22px 34px -16px rgba(42, 36, 32, 0.6);
+      z-index: 2;
+    }
+    .paper.dragging {
+      cursor: grabbing;
+      transition: none;
+      transform: translate(var(--dx, 0px), calc(var(--y, 0px) + var(--dy, 0px))) rotate(0deg) scale(1.07);
+      box-shadow: 0 30px 44px -18px rgba(42, 36, 32, 0.65);
+    }
+    .paper::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      width: 78px;
+      height: 24px;
+      margin-left: -39px;
+      background: var(--tape, rgba(226, 190, 110, 0.7));
+      transform: rotate(-3deg);
+    }
+    .paper img { display: block; width: 100%; height: auto; object-fit: contain; background: #e2dcd3; -webkit-user-drag: none; user-select: none; }
+    .label {
+      display: block;
+      margin-top: 12px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 19px;
+      line-height: 1.25;
+    }
+    .papers > :nth-child(1)  { --r: -2.4deg; --y: 0px;   }
+    .papers > :nth-child(2)  { --r: 1.7deg;  --y: 14px;  --tape: rgba(240, 170, 185, 0.7); }
+    .papers > :nth-child(3)  { --r: -1.2deg; --y: -6px;  --tape: rgba(150, 178, 190, 0.7); }
+    .papers > :nth-child(4)  { --r: 2.5deg;  --y: 10px;  --tape: rgba(168, 186, 140, 0.7); }
+    .papers > :nth-child(5)  { --r: -1.9deg; --y: 8px;   }
+    .papers > :nth-child(6)  { --r: 1.3deg;  --y: -4px;  --tape: rgba(240, 170, 185, 0.7); }
+    .papers > :nth-child(7)  { --r: -2.7deg; --y: 12px;  --tape: rgba(150, 178, 190, 0.7); }
+    .papers > :nth-child(8)  { --r: 2deg;    --y: 0px;   --tape: rgba(168, 186, 140, 0.7); }
+    .papers > :nth-child(9)  { --r: -0.9deg; --y: 10px;  }
+    .papers > :nth-child(10) { --r: 2.2deg;  --y: -2px;  --tape: rgba(240, 170, 185, 0.7); }
 
-    @media (max-width: 700px) { .viewer.zoomed img { width: 320%; } }
+    /* The paper that went missing */
+    .missing {
+      border: 2px dashed #c9bfb2;
+      background: transparent;
+      box-shadow: none;
+    }
+    .missing .q {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 4 / 3;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 120px;
+      line-height: 1;
+      color: #e38aa0;
+    }
+
+    /* Viewer */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 56px 16px 28px;
+      background: rgba(32, 27, 24, 0.93);
+    }
+    .lightbox[hidden] { display: none; }
+    .lb-figure { margin: 0; min-width: 0; max-width: min(960px, 100%); text-align: center; }
+    .lb-figure img { display: block; max-width: 100%; max-height: calc(100vh - 190px); width: auto; height: auto; margin: 0 auto; border-radius: 2px; }
+    .lb-title { display: block; margin-top: 18px; font-family: 'Cormorant Garamond', serif; font-size: 28px; line-height: 1.2; color: #f5f2ed; }
+    .lb-meta { display: block; margin-top: 4px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #cfc7bd; }
+    .lb-count { position: absolute; top: 22px; left: 22px; margin: 0; font-size: 13px; letter-spacing: 0.08em; color: #cfc7bd; }
+    .lb-btn {
+      flex-shrink: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+      border-radius: 50%; border: 1px solid rgba(245, 242, 237, 0.45); background: transparent; color: #f5f2ed; cursor: pointer;
+    }
+    .lb-btn:hover { background: rgba(245, 242, 237, 0.12); }
+    .lb-btn:focus-visible { outline: 2px solid #f5f2ed; }
+    .lb-close { position: absolute; top: 12px; right: 14px; }
+    .lb-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Map: where the papers were */
+    .map { margin-top: 64px; }
+    .map h2 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-style: italic; font-size: 32px; text-align: center; margin-bottom: 6px; }
+    .map-note { text-align: center; font-size: 15px; color: #7a7068; margin-bottom: 20px; }
+    .map-scroll { overflow-x: auto; padding: 36px 0 8px; margin-top: -24px; }
+    .map-frame { position: relative; min-width: 760px; }
+    .map-frame img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+    .pin {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+    }
+    .pin::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border: 2px solid #a8479a;
+      border-radius: 50%;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .pin:hover::before, .pin:focus-visible::before, .pin.on::before { opacity: 1; transform: scale(1); }
+    .pin:focus-visible { outline: none; }
+    .pin-missing::before { border-style: dashed; border-color: #d9798f; }
+    .pin-label {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 11px;
+      background: #2a2420;
+      color: #f5f2ed;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      border-radius: 2px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
+      z-index: 3;
+    }
+    .pin:hover .pin-label, .pin:focus-visible .pin-label { opacity: 1; }
+    .paper.nudge { outline: 3px dashed #d9798f; outline-offset: 8px; }
+    @keyframes pin-pulse { 0%, 100% { opacity: 0; transform: scale(0.6); } 40% { opacity: 0.55; transform: scale(1.1); } }
+    .pin:not(:hover):not(:focus-visible):not(.on)::before { animation: pin-pulse 3.6s ease-out infinite; }
+    .pin:nth-child(2n):not(:hover)::before { animation-delay: 0.9s; }
+    .pin:nth-child(3n):not(:hover)::before { animation-delay: 1.8s; }
+
+    @media (max-width: 700px) {
+      .wall { padding: 78px 14px 36px; }
+      .hint { display: none; }
+      .papers { grid-template-columns: repeat(2, 1fr); gap: 34px 16px; }
+      .paper { padding: 6px 6px 10px; }
+      .label { font-size: 16px; }
+      .missing .q { font-size: 72px; }
+      .lightbox { padding: 56px 12px 84px; }
+      .lb-prev, .lb-next { position: absolute; bottom: 22px; }
+      .lb-prev { left: 22px; } .lb-next { right: 22px; }
+      .lb-figure img { max-height: calc(100vh - 260px); }
+    }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
     /* Shared site menu */
@@ -81,65 +280,179 @@
       </nav>
     </header>
 
-    <h1>The Final Collage</h1>
-    <p class="lede">Nine of the ten papers came back with drawings. I cut them out and collaged them into one piece. Zoom in to look for the details.</p>
+    <h1>Dragons Create</h1>
+    <p class="lede">A socially engaged art project. For 24 hours ten sheets of paper and crayons went to spaces on campus that don&rsquo;t usually have art, inviting anyone who passed by to draw. Drag the papers around the wall, or click one to see it up close.<span class="touch-note">On a phone, tap a paper to open it, or press and hold to move it.</span></p>
 
-    <div class="toolbar">
-      <a class="corner-btn" href="dragons-create.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-        Back to the wall
+    <section class="wall" aria-label="Papers from around campus">
+      <span class="hint">Drag the papers around &middot; click one to look closer</span>
+      <a class="corner-btn" href="dragons-create-collage.html">The final collage
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <button class="zoom-btn" id="zoom-btn" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4M11 8v6M8 11h6"/></svg>
-        <span id="zoom-label">Zoom in</span>
-      </button>
-    </div>
 
-    <div class="viewer" id="viewer">
-      <img id="collage" src="dragons-create/IMG_3268.jpg" alt="The final collage: crayon drawings cut out and arranged on a pink panel, including a hand, a blue snake, a yellow star, a rainbow, a moon and many small creatures">
-    </div>
-    <p class="tip" id="tip">Click the collage to zoom in, then drag to move around.</p>
+      <div class="papers">
+        <!-- TO CHANGE A PAPER: edit the picture name and the label. The viewer uses both automatically. -->
+        <button class="paper" type="button"><img loading="lazy" draggable="false" src="dragons-create/DC1.jpg" alt="notes here"><span class="label">Hagen Hall</span></button>
+        <button class="paper" type="button"><img loading="lazy" draggable="false" src="dragons-create/DC2.jpg" alt="notes here"><span class="label">Lommen Hall</span></button>
+        <button class="paper" type="button"><img loading="lazy" draggable="false" src="dragons-create/DC3.jpg" alt="notes here"><span class="label">CMU 1</span></button>
+        <button class="paper" type="button"><img loading="lazy" draggable="false" src="dragons-create/DC4.jpg" alt="notes here"><span class="label">CMU 2</span></button>
+        <button class="paper" type="button"><img loading="lazy" draggable="false" src="dragons-create/DC5.jpg" alt="notes here"><span class="label">Center for the Arts</span></button>
+        <button class="paper" type="button"><img loading="lazy" draggable="false" src="dragons-create/DC6.jpg" alt="notes here"><span class="label">Dragon Cafe</span></button>
+        <button class="paper" type="button"><img loading="lazy" draggable="false" src="dragons-create/DC7.jpg" alt="notes here"><span class="label">Center for Business</span></button>
+        <button class="paper" type="button"><img loading="lazy" draggable="false" src="dragons-create/DC8.jpg" alt="notes here"><span class="label">Weld Hall</span></button>
+        <button class="paper" type="button"><img loading="lazy" draggable="false" src="dragons-create/DC9.jpg" alt="notes here"><span class="label">Library Porch</span></button>
+        <div class="paper missing" aria-label="Nemzek Hall, the paper that went missing"><div class="q" aria-hidden="true">???</div><span class="label">Nemzek Hall, drawing went missing! </span></div>
+      </div>
+    </section>
 
+    <section class="map" aria-labelledby="map-heading">
+      <h2 id="map-heading">Where the papers were</h2>
+      <p class="map-note">Click a star to see what was drawn there.</p>
+      <div class="map-scroll">
+        <div class="map-frame">
+          <img src="dragons-create/map.png" alt="Hand-drawn map of the campus buildings, with purple stars marking the ten places where paper and crayons were left">
+          <button class="pin" type="button" style="--x:15.58%;--y:56.75%" data-paper="1" aria-label="Hagen Hall: see the drawing"><span class="pin-label">Hagen Hall</span></button>
+          <button class="pin" type="button" style="--x:25.46%;--y:53.97%" data-paper="2" aria-label="Lommen Hall: see the drawing"><span class="pin-label">Lommen Hall</span></button>
+          <button class="pin" type="button" style="--x:39.44%;--y:53.11%" data-paper="3" aria-label="CMU tables: see the drawing"><span class="pin-label">CMU tables</span></button>
+          <button class="pin" type="button" style="--x:36.98%;--y:54.96%" data-paper="4" aria-label="CMU Sun Garden: see the drawing"><span class="pin-label">CMU Sun Garden</span></button>
+          <button class="pin" type="button" style="--x:26.47%;--y:82.75%" data-paper="5" aria-label="Center for the Arts: see the drawing"><span class="pin-label">Center for the Arts</span></button>
+          <button class="pin" type="button" style="--x:20.27%;--y:70.61%" data-paper="6" aria-label="Dragon Cafe: see the drawing"><span class="pin-label">Dragon Cafe</span></button>
+          <button class="pin" type="button" style="--x:7.93%;--y:71.90%" data-paper="7" aria-label="Center for Business: see the drawing"><span class="pin-label">Center for Business</span></button>
+          <button class="pin" type="button" style="--x:21.09%;--y:54.28%" data-paper="8" aria-label="Weld Hall: see the drawing"><span class="pin-label">Weld Hall</span></button>
+          <button class="pin" type="button" style="--x:28.93%;--y:62.17%" data-paper="9" aria-label="Library Porch: see the drawing"><span class="pin-label">Library Porch</span></button>
+          <button class="pin pin-missing" type="button" style="--x:74.27%;--y:63.52%" data-paper="missing" aria-label="Nemzek Hall: this paper went missing"><span class="pin-label">Nemzek Hall (went missing)</span></button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Drawing viewer" hidden>
+    <p class="lb-count" id="lb-count"></p>
+    <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="Close viewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"/></svg></button>
+    <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="Previous paper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg></button>
+    <figure class="lb-figure">
+      <img id="lb-img" src="" alt="">
+      <figcaption aria-live="polite"><span class="lb-title" id="lb-title"></span><span class="lb-meta">Left out 12/1 &ndash; 12/2</span></figcaption>
+    </figure>
+    <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="Next paper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19"/></svg></button>
   </div>
 
   <script>
     (function () {
-      var viewer = document.getElementById('viewer'), btn = document.getElementById('zoom-btn');
-      var label = document.getElementById('zoom-label'), tip = document.getElementById('tip');
-      var moved = false, start = null;
+      var papers = Array.prototype.slice.call(document.querySelectorAll('.paper:not(.missing)'));
+      var box = document.getElementById('lightbox'), img = document.getElementById('lb-img');
+      var titleEl = document.getElementById('lb-title'), countEl = document.getElementById('lb-count');
+      var closeBtn = document.getElementById('lb-close'), prevBtn = document.getElementById('lb-prev'), nextBtn = document.getElementById('lb-next');
+      var index = 0, opener = null, touchX = null, lastDragEnd = 0;
 
-      function setZoom(on, fx, fy) {
-        viewer.classList.toggle('zoomed', on);
-        label.textContent = on ? 'Zoom out' : 'Zoom in';
-        tip.textContent = on ? 'Drag to move around. Click once to zoom back out.' : 'Click the collage to zoom in, then drag to move around.';
-        if (on) {
-          viewer.scrollLeft = fx * viewer.scrollWidth - viewer.clientWidth / 2;
-          viewer.scrollTop  = fy * viewer.scrollHeight - viewer.clientHeight / 2;
-        } else { viewer.scrollLeft = 0; viewer.scrollTop = 0; }
+      function show(i) {
+        index = (i + papers.length) % papers.length;
+        var p = papers[index];
+        var thumb = p.querySelector('img');
+        img.src = thumb.getAttribute('src');
+        img.alt = thumb.alt;
+        titleEl.textContent = p.querySelector('.label').textContent.trim();
+        countEl.textContent = (index + 1) + ' of ' + papers.length;
+        [index + 1, index - 1].forEach(function (n) { new Image().src = papers[(n + papers.length) % papers.length].querySelector('img').getAttribute('src'); });
       }
+      function open(i, trigger) { opener = trigger; show(i); box.hidden = false; document.body.style.overflow = 'hidden'; closeBtn.focus(); }
+      function close() { box.hidden = true; document.body.style.overflow = ''; if (opener) opener.focus(); }
 
-      btn.addEventListener('click', function () { setZoom(!viewer.classList.contains('zoomed'), 0.5, 0.5); });
+      papers.forEach(function (p, i) {
+        p.addEventListener('click', function () {
+          if (performance.now() - lastDragEnd < 300) return;      // that click was the end of a drag
+          open(i, p);
+        });
+      });
 
-      viewer.addEventListener('pointerdown', function (e) {
-        if (e.pointerType === 'touch') return;                       // phones scroll natively
-        start = { x: e.clientX, y: e.clientY, sl: viewer.scrollLeft, st: viewer.scrollTop };
-        moved = false;
-      });
-      window.addEventListener('pointermove', function (e) {
-        if (!start || !viewer.classList.contains('zoomed')) return;
-        var dx = e.clientX - start.x, dy = e.clientY - start.y;
-        if (Math.abs(dx) + Math.abs(dy) > 4) { moved = true; viewer.classList.add('dragging'); }
-        viewer.scrollLeft = start.sl - dx; viewer.scrollTop = start.st - dy;
-      });
-      window.addEventListener('pointerup', function () { start = null; viewer.classList.remove('dragging'); });
+      // ---- drag the papers around the wall ----
+      var wall = document.querySelector('.wall'), HOLD_MS = 320, MOVE_PX = 6, zTop = 10, touchDragging = false;
+      document.addEventListener('touchmove', function (e) { if (touchDragging) e.preventDefault(); }, { passive: false });
 
-      viewer.addEventListener('click', function (e) {
-        if (moved) { moved = false; return; }
-        var zoomed = viewer.classList.contains('zoomed');
-        if (zoomed) { setZoom(false); return; }
-        var r = viewer.querySelector('img').getBoundingClientRect();
-        setZoom(true, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+      Array.prototype.forEach.call(document.querySelectorAll('.papers .paper'), function (el) {
+        var id = null, sx = 0, sy = 0, ox = 0, oy = 0, started = false, isTouch = false, timer = null;
+        var baseLeft = 0, baseTop = 0, w = 0, h = 0, wr = null;
+
+        function begin() {
+          var r = el.getBoundingClientRect();
+          wr = wall.getBoundingClientRect();
+          baseLeft = r.left - ox; baseTop = r.top - oy; w = r.width; h = r.height;
+          started = true;
+          touchDragging = isTouch;
+          try { el.setPointerCapture(id); } catch (err) {}
+          el.classList.add('dragging');
+          el.style.zIndex = ++zTop;
+        }
+        function end() {
+          clearTimeout(timer);
+          if (started) { lastDragEnd = performance.now(); el.classList.remove('dragging'); }
+          started = false; touchDragging = false; id = null;
+        }
+
+        el.addEventListener('pointerdown', function (e) {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          id = e.pointerId; isTouch = e.pointerType === 'touch';
+          sx = e.clientX; sy = e.clientY;
+          ox = parseFloat(el.dataset.dx || 0); oy = parseFloat(el.dataset.dy || 0);
+          started = false;
+          if (isTouch) timer = setTimeout(begin, HOLD_MS);          // phones: press and hold to pick a paper up
+        });
+        el.addEventListener('pointermove', function (e) {
+          if (e.pointerId !== id) return;
+          var dx = e.clientX - sx, dy = e.clientY - sy;
+          if (!started) {
+            if (Math.hypot(dx, dy) < MOVE_PX) return;
+            if (isTouch) { clearTimeout(timer); return; }            // the finger is scrolling the page
+            begin();
+          }
+          var nx = Math.min(Math.max(ox + dx, wr.left - baseLeft), wr.right - baseLeft - w);
+          var ny = Math.min(Math.max(oy + dy, wr.top - baseTop), wr.bottom - baseTop - h);
+          el.style.setProperty('--dx', nx + 'px'); el.style.setProperty('--dy', ny + 'px');
+          el.dataset.dx = nx; el.dataset.dy = ny;
+        });
+        el.addEventListener('pointerup', end);
+        el.addEventListener('pointercancel', end);
       });
+      // ---- map pins: open that paper, and light up a pin when its paper is hovered ----
+      Array.prototype.forEach.call(document.querySelectorAll('.pin'), function (pin) {
+        pin.addEventListener('click', function () {
+          if (pin.dataset.paper === 'missing') {
+            var gone = document.querySelector('.paper.missing');
+            gone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            gone.classList.add('nudge');
+            setTimeout(function () { gone.classList.remove('nudge'); }, 1800);
+            return;
+          }
+          open(parseInt(pin.dataset.paper, 10) - 1, pin);
+        });
+      });
+      papers.forEach(function (p, i) {
+        var pin = document.querySelector('.pin[data-paper="' + (i + 1) + '"]');
+        if (!pin) return;
+        ['pointerenter', 'focus'].forEach(function (ev) { p.addEventListener(ev, function () { pin.classList.add('on'); }); });
+        ['pointerleave', 'blur'].forEach(function (ev) { p.addEventListener(ev, function () { pin.classList.remove('on'); }); });
+      });
+      closeBtn.addEventListener('click', close);
+      prevBtn.addEventListener('click', function () { show(index - 1); });
+      nextBtn.addEventListener('click', function () { show(index + 1); });
+      box.addEventListener('click', function (e) { if (e.target === box) close(); });
+
+      document.addEventListener('keydown', function (e) {
+        if (box.hidden) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowLeft') show(index - 1);
+        else if (e.key === 'ArrowRight') show(index + 1);
+        else if (e.key === 'Tab') {
+          var items = [closeBtn, prevBtn, nextBtn], pos = items.indexOf(document.activeElement);
+          e.preventDefault();
+          items[(pos + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+        }
+      });
+      box.addEventListener('touchstart', function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+      box.addEventListener('touchend', function (e) {
+        if (touchX === null) return;
+        var dx = e.changedTouches[0].clientX - touchX; touchX = null;
+        if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+      }, { passive: true });
     })();
   </script>
 </body>
