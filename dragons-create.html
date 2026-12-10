@@ -74,8 +74,10 @@
       transition: transform 0.25s ease;
     }
     .corner-btn:hover { transform: rotate(0deg) scale(1.04); }
+    .corner-btn.left { right: auto; left: 22px; transform: rotate(-2.5deg); background: #cfdcc4; }
+    .corner-btn.left:hover { transform: rotate(0deg) scale(1.04); }
     .corner-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-    .hint { position: absolute; top: 30px; left: 28px; font-size: 13px; letter-spacing: 0.06em; color: #7a7068; }
+    .hint { position: absolute; top: 34px; left: 0; right: 0; text-align: center; font-size: 13px; letter-spacing: 0.06em; color: #7a7068; }
     .touch-note { display: none; }
     @media (hover: none) { .touch-note { display: block; margin-top: 6px; font-size: 14px; color: #7a7068; } }
 
@@ -190,6 +192,9 @@
     @media (max-width: 700px) {
       .wall { padding: 78px 14px 36px; }
       .hint { display: none; }
+      .corner-btn { padding: 10px 12px; font-size: 11px; gap: 6px; }
+      .corner-btn svg { display: none; }
+      .corner-btn.left { left: 14px; }
       .papers { grid-template-columns: repeat(2, 1fr); gap: 34px 16px; }
       .paper { padding: 6px 6px 10px; }
       .label { font-size: 16px; }
@@ -228,6 +233,9 @@
 
     <section class="wall" aria-label="Papers from around campus">
       <span class="hint">Drag the papers around &middot; click one to look closer</span>
+      <a class="corner-btn left" href="dragons-create-map.html">Explore the map
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
       <a class="corner-btn" href="dragons-create-collage.html">The final collage
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
